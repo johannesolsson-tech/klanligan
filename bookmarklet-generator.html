@@ -78,7 +78,7 @@ document.getElementById('make').addEventListener('click', () => {
         .trim()
         .toLocaleLowerCase('sv-SE');
 
-      const rawBattles = await get('/api/clans/5/battles');
+      const rawBattles = await get('/api/clans/3/battles');
       const now = Date.now();
       const battles = unwrap(rawBattles)
         .filter(b => b?.division?.name === 'Klanligan')
@@ -89,7 +89,7 @@ document.getElementById('make').addEventListener('click', () => {
       const battle = battles[0];
       if (!battle) return alert('Ingen framtida Klanligamatch hittades.');
 
-      const settingsRaw = await get(`/api/clans/5/battles/${battle.id}/settings`);
+      const settingsRaw = await get(`/api/clans/3/battles/${battle.id}/settings`);
       const settings = Array.isArray(settingsRaw) ? settingsRaw : (settingsRaw?.data || settingsRaw?.settings || []);
       const count = Number(battle.players_per_team || 0);
       if (!count) throw new Error('Matchen saknar players_per_team.');
@@ -115,7 +115,7 @@ document.getElementById('make').addEventListener('click', () => {
         };
       });
 
-      const clanId = 5;
+      const clanId = 3;
       const isHome = Number(battle?.home_clan?.id) === clanId;
       const opponent = isHome ? battle?.away_clan?.name : battle?.home_clan?.name;
 
