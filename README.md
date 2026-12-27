@@ -1,16 +1,16 @@
 # Lanista Klanliga-bot
 
-Bot + Edge/Chrome-bookmarklet för Järnpakten (klan-ID 5).
+Bot + Edge/Chrome-bookmarklet för Järnpakten (klan-ID 3).
 
 ## Vad den gör
 
 När du klickar bokmärket på lanista.se:
 
-1. Hämtar `/api/clans/5/battles`.
+1. Hämtar `/api/clans/3/battles`.
 2. Filtrerar bort allt utom `division.name === "Klanligan"`.
 3. Tar endast framtida, ospelade matcher.
 4. Sorterar på `plays_at` och tar **bara den närmaste matchen**.
-5. Hämtar `/api/clans/5/battles/{id}/settings`.
+5. Hämtar `/api/clans/3/battles/{id}/settings`.
 6. Sorterar spelarna efter `order` och tar exakt `players_per_team` stycken.
    - 3 vs 3 = första 3
    - 4 vs 4 = första 4
